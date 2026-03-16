@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Contact" description="Get in touch with Michael Willems — questions, speaking bookings, or just a conversation.">
+
+  <div class="contact-hero glow-bg">
+    <div class="container">
+      <p class="section-label">Contact</p>
+      <h1>Get in Touch</h1>
+      <p class="page-intro">Whether you have a question about a resource, want to book a speaking engagement, or just want to connect — I'd love to hear from you.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container contact-container">
+      <div class="contact-card animate-on-scroll">
+        <form
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="contact-form"
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <p hidden>
+            <label>Don't fill this out: <input name="bot-field" /></label>
+          </p>
+
+          <div class="form-group">
+            <label for="c-name">Name</label>
+            <input type="text" id="c-name" name="name" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email</label>
+            <input type="email" id="c-email" name="email" required placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="c-subject">Subject</label>
+            <input type="text" id="c-subject" name="subject" placeholder="What's this about?" />
+          </div>
+          <div class="form-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" required placeholder="Your message..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+        </form>
+      </div>
+
+      <div class="contact-alt animate-on-scroll">
+        <p>You can also reach Michael directly at <a href="mailto:michael.willems@pallisersd.ab.ca" class="email-link">michael.willems@pallisersd.ab.ca</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-hero {
+    padding: 8rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-hero h1 {
+    margin: 0.5rem 0 1rem;
+  }
+
+  .page-intro {
+    max-width: 560px;
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .contact-container {
+    max-width: 600px;
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .submit-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.75rem;
+    font-size: 1rem;
+    margin-top: 0.25rem;
+  }
+
+  .contact-alt {
+    text-align: center;
+  }
+
+  .contact-alt p {
+    max-width: none;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .email-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(41, 121, 255, 0.4);
+    transition: text-decoration-color 0.2s;
+  }
+
+  .email-link:hover {
+    text-decoration-color: var(--accent);
+  }
+</style>

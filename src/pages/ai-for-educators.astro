@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import FilterBar from '../components/FilterBar.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import EmbedFrame from '../components/EmbedFrame.astro';
+
+const aiResources = [
+  {
+    title: 'Intro to AI (Lesson 1)',
+    description: 'An introductory overview of artificial intelligence for educators.',
+    category: 'Teacher Resources',
+    embedSrc: 'https://www.canva.com/design/DAGgtz_Vp1c/8SRMG7t6m79WNUWb33Ks-A/view?embed',
+  },
+  {
+    title: 'Responsible AI Classroom Use',
+    description: 'Guidelines and frameworks for using AI responsibly with students.',
+    category: 'Teacher Resources',
+    embedSrc: 'https://www.canva.com/design/DAGhiMt40eI/tpqNW4MQQLjwhKG_UPey5g/view?embed',
+  },
+  {
+    title: 'The Benefits of Artificial Intelligence',
+    description: 'Exploring the positive applications of AI in education and society.',
+    category: 'Teacher Resources',
+    embedSrc: 'https://www.canva.com/design/DAGhRWINYDI/0NJgiMmk9ef-dFD6NxQKRg/view?embed',
+  },
+  {
+    title: 'AI Art',
+    description: 'Examining AI-generated art, creativity, and classroom applications.',
+    category: 'Classroom Tools',
+    embedSrc: 'https://www.canva.com/design/DAGhjFTwIxw/FKWG3qX41tErcXvgGLB4CA/view?embed',
+  },
+  {
+    title: 'Sentient AI',
+    description: 'Exploring questions of AI consciousness, ethics, and the future.',
+    category: 'Classroom Tools',
+    embedSrc: 'https://www.canva.com/design/DAGifjMiVqw/yMadQ7E8QZdHwystLLyFRg/view?embed',
+  },
+  {
+    title: 'AI Concerns',
+    description: 'Critical perspectives on AI risks, bias, and responsible use.',
+    category: 'Classroom Tools',
+    embedSrc: 'https://www.canva.com/design/DAGhF3iu6Kk/mL1xdx64n_OBJJfP2DfgvQ/view?embed',
+  },
+];
+
+const filters = ['All', 'Teacher Resources', 'Classroom Tools', 'Student-Facing'];
+---
+
+<Base title="AI for Educators" description="Practical AI resources for educators — built by a teacher and principal who believes AI literacy is the next great frontier in education.">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero glow-bg">
+    <div class="container">
+      <p class="section-label">AI for Educators</p>
+      <h1>AI for Educators</h1>
+      <p class="page-intro">Practical AI resources for educators — built by a teacher and principal who believes AI literacy is the next great frontier in education.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+
+    <!-- FILTER BAR -->
+    <FilterBar filters={filters} targetSelector=".resource-card" />
+
+    <!-- AI RESOURCES GRID -->
+    <div class="resource-grid">
+      {aiResources.map((r) => (
+        <ResourceCard
+          title={r.title}
+          category={r.category}
+          description={r.description}
+          type="Free"
+          embedSrc={r.embedSrc}
+          cardType="canva"
+        />
+      ))}
+    </div>
+  </div>
+
+  <!-- AI THROUGH A HUMAN LENS -->
+  <section class="poetry-section">
+    <div class="container">
+      <div class="poetry-inner animate-on-scroll">
+        <p class="section-label">Spoken Word</p>
+        <h2>AI Through a Human Lens</h2>
+        <p class="poetry-intro">
+          As a spoken word poet, I've also been processing AI the way I process everything — through language.
+          These poems explore what it means to be human in an age of artificial intelligence.
+        </p>
+
+        <div class="poetry-videos">
+          <!-- YouTube embed placeholders — Michael to supply URLs -->
+          <div class="video-placeholder animate-on-scroll">
+            <div class="placeholder-inner">
+              <span class="placeholder-icon">&#9654;</span>
+              <span>AI poem video coming soon</span>
+            </div>
+          </div>
+          <div class="video-placeholder animate-on-scroll">
+            <div class="placeholder-inner">
+              <span class="placeholder-icon">&#9654;</span>
+              <span>AI poem video coming soon</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="poetry-cta animate-on-scroll">
+          <a href="/spoken-word" class="btn btn-outline">Watch more performances &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero {
+    padding: 8rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-hero h1 {
+    margin: 0.5rem 0 1rem;
+  }
+
+  .page-intro {
+    max-width: 600px;
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* Poetry section */
+  .poetry-section {
+    background: #060b16;
+    border-top: 1px solid var(--border);
+    padding: 5rem 0;
+    position: relative;
+  }
+
+  .poetry-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(41, 121, 255, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .poetry-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .poetry-inner h2 {
+    margin: 0.5rem 0 1rem;
+  }
+
+  .poetry-intro {
+    max-width: 600px;
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .poetry-videos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .video-placeholder {
+    aspect-ratio: 16/9;
+    background: var(--surface);
+    border: 1px dashed var(--border-card);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .placeholder-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  .placeholder-icon {
+    font-size: 2rem;
+    opacity: 0.4;
+  }
+
+  .poetry-cta {
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 1024px) {
+    .resource-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .poetry-videos {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .resource-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

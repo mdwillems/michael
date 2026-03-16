@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="About" description="Michael Willems — educator, school principal, and spoken word poet with over a decade in education and the 2021 Prime Minister's Award for Teaching Excellence in STEM.">
+
+  <div class="about-hero glow-bg">
+    <div class="container">
+      <p class="section-label">About</p>
+      <h1>Michael Willems</h1>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Photo -->
+        <div class="about-photo animate-on-scroll">
+          <div class="photo-placeholder">
+            <span>Photo coming soon</span>
+          </div>
+        </div>
+
+        <!-- Bio -->
+        <div class="about-text">
+          <div class="bio animate-on-scroll">
+            <p>My name is Michael Willems. I've spent over a decade in education — first as a classroom teacher focused on Humanities across Divisions 2, 3, and 4, and now as a school principal.</p>
+            <p>As a teacher, I believed that the best classrooms are built on connection. I was passionate about Project Based Learning, authentic assessment, and giving students hands-on opportunities to apply their learning in real ways.</p>
+            <p>My philosophy was forged early — during a practicum teaching Bhutanese refugee students in an ELL classroom in Lethbridge. That experience taught me that students can't learn until they feel safe, seen, and valued. Maslow before Bloom. Connection over curriculum. Empathy and compassion above everything else.</p>
+            <p>As a principal, I carry those same values into my school every day.</p>
+            <p>I'm also a spoken word poet. Words have always been how I make sense of the world — and how I invite others to do the same.</p>
+          </div>
+
+          <!-- PM Award callout -->
+          <div class="award-block animate-on-scroll">
+            <div class="award-icon">&#127942;</div>
+            <div class="award-text">
+              <h3>2021 Prime Minister's Award for Teaching Excellence in STEM</h3>
+              <p>Awarded for outstanding achievement in well-being and engagement in distance learning.</p>
+              <a
+                href="https://web.archive.org/web/20240422025609id_/https://ised-isde.canada.ca/site/pm-awards-teaching-excellence-stem/en/recipients/2021/michael-willems-well-being-and-engagement-distance-learning"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="award-link"
+              >
+                Learn more &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about-hero {
+    padding: 8rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-hero h1 {
+    margin-top: 0.5rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  /* Photo */
+  .photo-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--surface);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    box-shadow: 0 0 40px rgba(41, 121, 255, 0.08);
+  }
+
+  /* Bio */
+  .bio {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .bio p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: none;
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  /* Award block */
+  .award-block {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    background: rgba(41, 121, 255, 0.07);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .award-icon {
+    font-size: 2rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .award-text h3 {
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .award-text p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    max-width: none;
+    margin: 0 0 0.75rem;
+  }
+
+  .award-link {
+    font-size: 0.875rem;
+    color: var(--accent);
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+
+  .award-link:hover {
+    opacity: 0.8;
+  }
+
+  @media (max-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .photo-placeholder {
+      max-width: 320px;
+    }
+  }
+</style>

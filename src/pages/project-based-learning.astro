@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import FilterBar from '../components/FilterBar.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+
+const filters = ['All', 'Google Slides', 'Unit Plans'];
+---
+
+<Base title="Project Based Learning" description="PBL units that put students at the centre of their own education — authentic, meaningful challenges that connect curriculum to the real world.">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero glow-bg">
+    <div class="container">
+      <p class="section-label">PBL</p>
+      <h1>Project Based Learning</h1>
+      <p class="page-intro">Project Based Learning puts students at the centre of their own education. These units were built to give students authentic, meaningful challenges that connect curriculum to the real world.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <!-- FILTER BAR -->
+    <FilterBar filters={filters} targetSelector=".resource-card" />
+
+    <!-- PBL UNITS -->
+    <div class="pbl-grid">
+
+      <!-- Take to the Skies — Google Slides embed -->
+      <ResourceCard
+        title="Take to the Skies"
+        category="Google Slides"
+        description="An immersive project-based unit. Subject and grade level details coming soon."
+        type="Free"
+        embedSrc="https://docs.google.com/presentation/d/e/2PACX-1vRrAw4wG8xIp7Ripv09GBKlD1fot1Xb9Gdi_pKXccJLeFs0fNibeH_NnPhhUp4j96q5Pe7WrU0Gr3kO/pubembed"
+        cardType="embed"
+      />
+
+      <!-- Rising Sun, Bending Reed — Doc link -->
+      <ResourceCard
+        title="Rising Sun, Bending Reed"
+        category="Unit Plans"
+        description="A Google Doc unit plan. Subject and grade level details coming soon. Opens in Google Docs."
+        type="Free"
+        linkUrl="https://docs.google.com/document/d/1Kk4CmSFUsgI4g3JIDjw6l3i7rl-XQym9Yq7gWG0D2to/edit?usp=sharing"
+        cardType="link"
+      />
+
+      <!-- SocialCity — Doc link -->
+      <ResourceCard
+        title="SocialCity"
+        category="Unit Plans"
+        description="A Google Doc unit plan. Subject and grade level details coming soon. Opens in Google Docs."
+        type="Free"
+        linkUrl="https://docs.google.com/document/d/12nhCNHGTOKeuKD7FQGsqxrZpngTePIi_I-rBCH-EbWk/edit?usp=sharing"
+        cardType="link"
+      />
+
+    </div>
+
+    <!-- More units placeholder -->
+    <div class="coming-soon animate-on-scroll">
+      <p>More PBL units coming soon. Check back as new units are added.</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page-hero {
+    padding: 8rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-hero h1 {
+    margin: 0.5rem 0 1rem;
+  }
+
+  .page-intro {
+    max-width: 600px;
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .pbl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .coming-soon {
+    margin-top: 3rem;
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px dashed var(--border-card);
+    border-radius: var(--radius);
+    text-align: center;
+  }
+
+  .coming-soon p {
+    max-width: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .pbl-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pbl-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

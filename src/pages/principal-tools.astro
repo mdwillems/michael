@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+
+const tools = [
+  {
+    name: 'MassMailer',
+    description: 'Send personalized emails to your entire parent community in minutes. Built in Google Apps Script — no add-ons, no subscriptions.',
+    tech: 'Google Apps Script',
+    link: 'https://docs.google.com/document/d/14d9-LtBi4pmwwazDn1_B9S2dPkkxaLXZ/edit?usp=sharing',
+    linkLabel: 'Get the Tool',
+  },
+];
+---
+
+<Base title="Principal Tools" description="Free Google tools built by a principal, for principals.">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero glow-bg">
+    <div class="container">
+      <p class="section-label">Leadership</p>
+      <h1>Principal Tools</h1>
+      <p class="page-intro">Tools built by a principal, for principals. Free to use, free to copy.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="tools-grid">
+      {tools.map((tool) => (
+        <div class="tool-card animate-on-scroll">
+          <div class="tool-header">
+            <span class="badge badge-tech">{tool.tech}</span>
+          </div>
+          <h3 class="tool-name">{tool.name}</h3>
+          <p class="tool-desc">{tool.description}</p>
+          <a
+            href={tool.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            {tool.linkLabel}
+          </a>
+        </div>
+      ))}
+
+      <!-- Placeholder cards -->
+      <div class="tool-card tool-card--placeholder animate-on-scroll">
+        <div class="placeholder-text">More tools coming soon</div>
+      </div>
+      <div class="tool-card tool-card--placeholder animate-on-scroll">
+        <div class="placeholder-text">More tools coming soon</div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page-hero {
+    padding: 8rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-hero h1 {
+    margin: 0.5rem 0 1rem;
+  }
+
+  .page-intro {
+    max-width: 600px;
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+
+  .tool-card:hover {
+    border-color: var(--glow-hover);
+    box-shadow: 0 0 24px var(--glow);
+    transform: translateY(-2px);
+  }
+
+  .tool-card--placeholder {
+    border-style: dashed;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    opacity: 0.5;
+  }
+
+  .tool-card--placeholder:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--border-card);
+  }
+
+  .placeholder-text {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .tool-header {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tool-name {
+    font-size: 1.4rem;
+    color: var(--text);
+  }
+
+  .tool-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: none;
+    margin: 0;
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .badge-tech {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    display: inline-block;
+    padding: 0.2rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 640px) {
+    .tools-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

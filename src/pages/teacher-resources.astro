@@ -1,0 +1,281 @@
+---
+import Base from '../layouts/Base.astro';
+import FilterBar from '../components/FilterBar.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+
+const choiceRooms = [
+  { title: 'Escape Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRvqNO79hd4yHRGHYDS_5kUtSzkSSzituqhaYIHKZpvv8G4WV5Hwq-FtSErFt7ZA1-AFlZ62pufW6Bd/pubembed' },
+  { title: 'Explore Choice Board', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vSuwc-JW0PepWHS9Bjp184cnq2rboRGd3xrmpqGUIU1vVUhh1xgm3YShF8gIKWpJKz3N6gH8kyo4TOf/pubembed' },
+  { title: 'Math Choice Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRxORVkCHthzWy-VZb-paYuWYEwJD62maLZTeGZ1F7JJpT0XlF8dYkO8d6wU0UfcaAr-wzkF5NF_1-2/pubembed' },
+  { title: 'Science Choice Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vQP-T4uy4PJ7OHIXGqWU-ces14F6nqZTzprCohh2vE0WLP635ptPAmaDXQ2p5lJusIprEWlFJVA3cvj/pubembed' },
+  { title: 'Sky Science Choice Board', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vTJyWeFc2-DucMngFF6S2HIdGrP0Q5rd9zYdAkIw5q52aXhZJksiGlx1g5JszeYl9RlkMzJYLG-7kMH/pubembed' },
+  { title: 'Social Choice Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vTYoljjH_z4bvnfSeMt3DegKOzyfEvLLXbdLYLfknd4-HBojgeQ3cwycZAtAkiDU50zJJX9oJ2AH6C-/pubembed' },
+  { title: 'Language Arts Choice Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vSiymgb8ubToaH-uuJFMZFTc1syoAwkVknwvfV5jDL3bXV0MDqWYDy4zWwSHjg-wWpk88APW52MWtRJ/pubembed' },
+  { title: 'What Should I Read?', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vSq0ZOS_LhBc-Lbkv-6LzL_kZRfDz8NT1d4L4md322xSAdUmrfCvlNWmxbmDysZ_Vgt7Ec1vCw0spvc/pubembed' },
+  { title: 'PE Choice Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRy4cZydx1-YtG83Dw7FsnQX37nuazEBTrpHCDIfUqj-YMjno3KZBwqOSsASNWODluUdWl26gFqeW11/pubembed', embedHeight: 749 },
+  { title: 'Art Choice Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRLfs6B7snZ1HMPX2CIl7jr-EQd5s6S9AeDWv_2116iCs1UjncSEOCF2ALtoD8SwloFr6D7aX7_gfEn6/pubembed' },
+  { title: 'Health Choice Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRZ4CuIE_HsERNY0QJ-24lIwdTEcwzwG6VTYh9Q6gdtM_Z9kJdZchxUSCarftiS_Lvg9Y_C-Zb1k796/pubembed' },
+  { title: 'Coding Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vTdnevCUS5JtGVOiUM4dOfx5m8VJAm4XoyPf63z5CrNOQjJYrXJ4Hosb6gc9f_jVFKbs-ZBzT6SnH2i/pubembed' },
+  { title: 'Sky Science Review (Among Us)', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vSyzyvofkLUT2csKub-yQZzNtC7xECRvhBz15VX3Ir_HRDrNWCj6mNz5nD4rLmV__E-dE2xn2ewJrmb/pubembed', embedHeight: 749 },
+  { title: 'Math Choice Board — Star Wars Edition', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vTI3Eq3L3ptu8voXP5MogG7LKct5TD7ZsnKlT3DUiiYqs9DII9WaUwDH-NmijwsFWOHRPFH-_C4lqAh/pubembed' },
+  { title: 'LA Choice Board — Term 2', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vSpc6fMFutUipPKnNMQoAqjWdxU6b-_JJNHd6gl0bCROSBzI9zVYIRnE7uvRt5e_O4ebGPbKCNhj7aQ/pubembed' },
+  { title: 'Social Choice Board — Local Government', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vTgdXhv3kDGEN9-33kLHRGa0oCDUbME2WQsY1yJtYoMc8J336BdCylNNdOS1uTZ9KSpzuyME1bHuHIi/pubembed' },
+];
+
+const specialEvents = [
+  { title: 'Orange Shirt Day', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRdQRUfz4xd7D-3g4bQME3TbN3bpp0cOLCHnMKCbyE6VFd9Fnmo-qBI3trenul-ES2fLeWREmk7fws5/pubembed' },
+  { title: 'Halloween', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vR6MJGON23ZkAVbv4Jt61EZqVqnocRr8r_QHnK147ZVArzxloGgVlwTem-n582e8TqK64mdbNA_SMyF/pubembed' },
+  { title: 'Remembrance Day', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vR1NoXtcKXzhfYjRJpnGaYOz5KmNpUF9d4jL_JhxS-3dRbJhyvtTEtMUggpoDnsVLY9gF0JOrdADx8H/pubembed' },
+  { title: 'Kindness Day', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRXPFdTReyIx10m7tt6oEQInuia9tKDYxk4xkaWXTPizODKLb9FK5gMxG3nas5XwkpyRKOXEPPU5X2l/pubembed' },
+  { title: 'Christmas', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vQBEQo1EbInce-0r8OE5eWlL13JLputEojUay5NZU9Gmng4RPRWrx1LxiSIvf21pCxVfyckXsmfkuNT/pubembed' },
+  { title: "St. Patrick's Day", embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vSIB_1T26J4MFjJeAtERHVAytd92Po7rvW4MVZ-kxVeN5gqcpvjD_Ycbrx3fjM1jozExrRP1KyztHLb/pubembed' },
+  { title: 'Pink Shirt Day', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vSErdAvS3E1yJEVjPjloJklEDPtz6wU58wVZZslXuvR8_MeJ6hQgbL9AXq6dRly-SNhCfrlte-55uMu/pubembed' },
+  { title: 'Star Wars Day', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRdFQ5LBIMEhr-g8wenWwfuaJNdkHQ1QMru22KmtAk454XdQaHwt4lwCnad0D3BkhVKnlmY8bMown5e/pubembed' },
+  { title: 'National Indigenous Day', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vQQtByzv_wkY-r93AN5ZVkS2MY9WRllvk35SbsOLpNcX5p6iwOzJ8a5a8nZ6E55_84mriUE8ufAK1YR/pubembed' },
+  { title: 'Hockey Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vQckEhO01fvZloaslJqRcdLKjfbRdMi0iXs5PuuCRcYdJfHvDIQfOggbt-6c9hhFbdMk-_ei21sx7BM/pubembed' },
+  { title: 'Winter Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vTQzkIRnfxYO_5c5dublomNqHLEKdMx61kYcT0eE3Y1yRtRB8Hjc1WcS8rbvzTcxe_425CmLroIQRQI/pubembed' },
+];
+
+const subjectLibraries = [
+  { title: 'Math Manipulatives', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vS6TLs2UtUAOUUhJm12zK4a8bdDLM1TUN1ipjHjgVHg60v-3Y9k2dftGDfAqMNkysoWZMv58G87u8pK/pubembed' },
+  { title: 'Famous World Changers Biographies', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vSEXGuKMAlDg0VYtCIKYrwKvvRAfqfn3zpZ4MnQ3BgdIYmLf24LKppSXRpBziUiArK__nKWmq1zAXFz/pubembed' },
+  { title: 'Presidential Election Library', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vQzr9_JLVQvgpDPXnPLk9rhW3yyBX-X8k7pLeQlhAQiSbbXWzZihu7aujZwU_BXY0kAIvfTM0ZsO6Mr/pubembed' },
+  { title: 'Space Science', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRBIaGPIUvSJTieqv7oyRDfU949qb0AXRARe2fHi5L4PBnc0BC4g57Cjq0GyQU7Hn6cHyaHF7Hpra75/pubembed' },
+  { title: 'Picture Book Virtual Library', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRljtjoqCownl_zPUGkBNm0rZbi8EcZOBcfAU69wZQ97U48F0g1Vqp3QN6sjpOrSSpOQQvcM4TpbiWB/pubembed' },
+  { title: 'Virtual Library', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vR7IjmD2S0lN_Zs7PZSPXlFTrw3g3Wcu0rgp--mplK4fShV7Dio8YXObWVhwt8qy_6EsTOuhKZ2S8fF/pubembed' },
+  { title: 'Poetry Library', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vS2W__juUrh7UmbHe4Zg8_yBm6He-ZpTiGoH55yLeQlx3-TBCMdLPf8pkMzxFoNsJfvV7LSMdQA_BE7/pubembed' },
+  { title: 'Mario Art Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vScGIxpeIh-u8FnajwBl79jF75_s9v24eThG66tL1Ih7TZsmSCc5sGcmJc9ulEnuRlTFJ1T0nmgVYcQ/pubembed' },
+  { title: "Women's Month Art Room", embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vR0MJUOdL4P7DFP_ztqLZhthCpVPcECw9pRzagfDlU9xMpXl9_u1y0tVOaku7fUuYEIIVjC-95OLXTi/pubembed', embedHeight: 749 },
+  { title: 'Virtual Field Trips', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRBIaGPIUvSJTieqv7oyRDfU949qb0AXRARe2fHi5L4PBnc0BC4g57Cjq0GyQU7Hn6cHyaHF7Hpra75/pubembed' },
+];
+
+const eSports = [
+  { title: 'Skill Honing', embedSrc: 'https://www.canva.com/design/DAGiAnD6xEY/14NkMwAHebnYgcaIWMFkEw/view?embed' },
+  { title: 'Motivation', embedSrc: 'https://www.canva.com/design/DAGfHpNpPEo/2ag8LejBhWnqt-wzqhMs7Q/view?embed' },
+  { title: 'Healthy Gaming', embedSrc: 'https://www.canva.com/design/DAGfHpU77RQ/bgrADa9762N4ZRndtLpzvA/view?embed' },
+  { title: 'Storytelling in eSports', embedSrc: 'https://www.canva.com/design/DAGoHUiI88g/bRKsaHKP3WQsNJDqI20Mjg/view?embed' },
+  { title: 'Resilience', embedSrc: 'https://www.canva.com/design/DAGifjNl2T8/CYCTexZiN93qLod-DahB5Q/view?embed' },
+  { title: 'Intro to Rocket League', embedSrc: 'https://www.canva.com/design/DAGedWrDjXU/lPdiACpJhnh5EmugZXJ6pA/view?embed' },
+  { title: 'Flaws of eSports', embedSrc: 'https://www.canva.com/design/DAGjDARvO84/zjMiOMaolAk8RnXh00tjdA/view?embed' },
+];
+
+const studentResources = [
+  { title: 'Brain Breaks', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRZWBB7ChA4VZsgDWEU6d4n3PdQPHZqkWpyvhcHxDp2pCx_ZqKd-YSse8HpYTDjOcpAXV4WZ0FNUEtt/pubembed', cardType: 'embed' as const },
+  { title: 'Mental Health', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vRyxx7qF5mruEDRLAPljD5tENqJzNWuO8PgGr7mazZjsfNWt81ErFh134hnyurHAoC9NGKatmNIXvsD/pubembed', cardType: 'embed' as const },
+  { title: 'Arcade Room', embedSrc: 'https://docs.google.com/presentation/d/e/2PACX-1vSEXGuKMAlDg0VYtCIKYrwKvvRAfqfn3zpZ4MnQ3BgdIYmLf24LKppSXRpBziUiArK__nKWmq1zAXFz/pubembed', cardType: 'embed' as const },
+  { title: 'Music — Calgary Philharmonic', linkUrl: 'https://www.calgaryPhilharmonic.com', cardType: 'link' as const },
+];
+
+const ellResources = [
+  {
+    title: 'Orca Book Publishers',
+    description: 'Books for struggling readers — high content, accessible vocabulary, with teacher-ready resources.',
+    url: 'https://www.orcabook.com',
+  },
+  {
+    title: 'Lorimer SideStreets',
+    description: 'Fiction series for reluctant readers — heavy content, low vocabulary.',
+    url: 'https://www.lorimer.ca/childrens/Series/32/Lorimer-SideStreets.html',
+  },
+];
+
+const filters = ['All', 'Choice Rooms', 'Special Events', 'eSports', 'Student Resources', 'ELL / Inclusive', 'Free', 'Paid'];
+---
+
+<Base title="Teacher Resources" description="Free and open teacher resources including Choice Rooms, special event slides, subject libraries, eSports materials, and ELL resources.">
+  <!-- PAGE HERO -->
+  <div class="page-hero glow-bg">
+    <div class="container">
+      <p class="section-label">Resources</p>
+      <h1>Teacher Resources</h1>
+      <p class="page-intro">Choice Rooms, subject libraries, special events, and more — built for real classrooms. Everything is free to use and open to share.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <!-- FILTER BAR -->
+    <FilterBar filters={filters} targetSelector=".resource-card" />
+
+    <!-- CHOICE ROOMS -->
+    <div class="resource-section">
+      <h2 class="resource-section-heading animate-on-scroll">Choice Rooms</h2>
+      <p class="resource-section-desc animate-on-scroll">Interactive presentation-style rooms where students navigate by clicking — designed for student agency and differentiated learning.</p>
+      <div class="resource-grid">
+        {choiceRooms.map((r) => (
+          <ResourceCard
+            title={r.title}
+            category="Choice Rooms"
+            type="Free"
+            embedSrc={r.embedSrc}
+            embedHeight={r.embedHeight || 569}
+            cardType="embed"
+          />
+        ))}
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- SPECIAL EVENTS -->
+    <div class="resource-section">
+      <h2 class="resource-section-heading animate-on-scroll">Special Events</h2>
+      <p class="resource-section-desc animate-on-scroll">Themed presentations for holidays and awareness days — ready to use, built to engage.</p>
+      <div class="resource-grid">
+        {specialEvents.map((r) => (
+          <ResourceCard
+            title={r.title}
+            category="Special Events"
+            type="Free"
+            embedSrc={r.embedSrc}
+            cardType="embed"
+          />
+        ))}
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- SUBJECT LIBRARIES -->
+    <div class="resource-section">
+      <h2 class="resource-section-heading animate-on-scroll">Subject Libraries</h2>
+      <p class="resource-section-desc animate-on-scroll">Reference decks, virtual libraries, and supplementary slide collections across subjects.</p>
+      <div class="resource-grid">
+        {subjectLibraries.map((r) => (
+          <ResourceCard
+            title={r.title}
+            category="Student Resources"
+            type="Free"
+            embedSrc={r.embedSrc}
+            embedHeight={r.embedHeight || 569}
+            cardType="embed"
+          />
+        ))}
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- eSPORTS -->
+    <div class="resource-section esports-section">
+      <h2 class="resource-section-heading animate-on-scroll">eSports</h2>
+      <p class="resource-section-desc animate-on-scroll">These resources were built for educators who want to bring gaming culture into the classroom in meaningful ways — covering skills, wellness, storytelling, and critical thinking.</p>
+      <div class="resource-grid">
+        {eSports.map((r) => (
+          <ResourceCard
+            title={r.title}
+            category="eSports"
+            type="Free"
+            embedSrc={r.embedSrc}
+            cardType="canva"
+          />
+        ))}
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- STUDENT RESOURCES -->
+    <div class="resource-section">
+      <h2 class="resource-section-heading animate-on-scroll">Student Resources</h2>
+      <div class="resource-grid">
+        {studentResources.map((r) => (
+          <ResourceCard
+            title={r.title}
+            category="Student Resources"
+            type="Free"
+            embedSrc={r.embedSrc}
+            linkUrl={r.linkUrl}
+            cardType={r.cardType}
+          />
+        ))}
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- ELL / INCLUSIVE -->
+    <div class="resource-section" id="ell-section">
+      <h2 class="resource-section-heading animate-on-scroll">ELL / Inclusive Education</h2>
+      <p class="resource-section-desc animate-on-scroll">Resources curated from years of working with ELL and newcomer students.</p>
+      <div class="ell-cards">
+        {ellResources.map((r) => (
+          <a
+            href={r.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-card animate-on-scroll resource-card"
+            data-category="ell-/-inclusive,free"
+          >
+            <div class="link-card-body">
+              <h3>{r.title}</h3>
+              <p>{r.description}</p>
+            </div>
+            <span class="link-card-arrow">&rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page-hero {
+    padding: 8rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-hero h1 {
+    margin: 0.5rem 0 1rem;
+  }
+
+  .page-intro {
+    max-width: 600px;
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .resource-section {
+    margin-bottom: 1rem;
+  }
+
+  .resource-section-heading {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .resource-section-desc {
+    max-width: 600px;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+    color: var(--text-muted);
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .ell-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 700px;
+  }
+
+  .esports-section .resource-section-heading {
+    color: var(--text);
+  }
+
+  @media (max-width: 1024px) {
+    .resource-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .resource-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

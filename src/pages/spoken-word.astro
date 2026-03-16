@@ -1,0 +1,268 @@
+---
+import Base from '../layouts/Base.astro';
+import EmbedFrame from '../components/EmbedFrame.astro';
+
+const videos = [
+  { id: 'wy2YRhAooVU', title: 'Spoken Word Poem — Title Coming Soon' },
+  { id: 'Znt5O9IszsY', title: 'Spoken Word Poem — Title Coming Soon' },
+  { id: '_DrKsSBuI_s', title: 'Spoken Word Poem — Title Coming Soon' },
+];
+---
+
+<Base title="Spoken Word & Speaking" description="Watch Michael Willems perform spoken word poetry and book him for your school or event.">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero glow-bg">
+    <div class="container">
+      <p class="section-label">Spoken Word & Speaking</p>
+      <h1>Words that move.</h1>
+      <p class="page-intro">Michael is a spoken word poet whose work explores education, identity, and what it means to be human. Watch performances below, or book him for your school or event.</p>
+    </div>
+  </div>
+
+  <!-- WATCH SECTION -->
+  <section class="section">
+    <div class="container">
+      <p class="section-label">Watch</p>
+      <h2 class="animate-on-scroll">Performances</h2>
+
+      <div class="video-grid">
+        {videos.map((v) => (
+          <div class="video-item animate-on-scroll">
+            <EmbedFrame
+              src={`https://www.youtube.com/embed/${v.id}`}
+              type="youtube"
+              title={v.title}
+            />
+            <p class="video-title">{v.title}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Poetry Library cross-link -->
+      <div class="poetry-crosslink animate-on-scroll">
+        <p>Looking for written poetry? Explore the <a href="/teacher-resources#poetry-library" class="inline-link">Poetry Library</a> — a curated collection available in Teacher Resources.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider container-divider" />
+
+  <!-- BOOK MICHAEL SECTION -->
+  <section class="section booking-section">
+    <div class="container">
+      <p class="section-label">Book</p>
+      <h2 class="animate-on-scroll">Book Michael</h2>
+
+      <div class="booking-grid">
+        <!-- Bio -->
+        <div class="booking-bio animate-on-scroll">
+          <p class="bio-text">Michael is an experienced speaker and performer available for schools, professional development days, conferences, and community events. Whether he's performing spoken word or leading a workshop on education, wellness, or leadership, Michael brings authenticity, warmth, and a deep belief in human connection to every stage.</p>
+
+          <div class="topics-list">
+            <h3>Topics</h3>
+            <ul>
+              <li>Spoken word poetry — performance and workshop</li>
+              <li>Educator wellness and resilience</li>
+              <li>Leadership and school culture</li>
+              <li>Indigenous education and reconciliation</li>
+              <li>Student engagement and belonging</li>
+              <li>AI literacy in education</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="booking-form animate-on-scroll">
+          <form
+            name="booking"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="form"
+          >
+            <input type="hidden" name="form-name" value="booking" />
+            <p hidden>
+              <label>Don't fill this out: <input name="bot-field" /></label>
+            </p>
+
+            <div class="form-group">
+              <label for="b-name">Name</label>
+              <input type="text" id="b-name" name="name" required placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label for="b-org">Organization</label>
+              <input type="text" id="b-org" name="organization" placeholder="School or organization" />
+            </div>
+            <div class="form-group">
+              <label for="b-email">Email</label>
+              <input type="email" id="b-email" name="email" required placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="b-event">Event Type</label>
+              <input type="text" id="b-event" name="event_type" placeholder="e.g. PD day, school assembly, conference" />
+            </div>
+            <div class="form-group">
+              <label for="b-date">Preferred Date</label>
+              <input type="text" id="b-date" name="preferred_date" placeholder="e.g. Spring 2026" />
+            </div>
+            <div class="form-group">
+              <label for="b-message">Message</label>
+              <textarea id="b-message" name="message" placeholder="Tell Michael about your event and what you're looking for..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero {
+    padding: 8rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-hero h1 {
+    margin: 0.5rem 0 1rem;
+  }
+
+  .page-intro {
+    max-width: 600px;
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  /* VIDEO GRID */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .video-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .video-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    max-width: none;
+    margin: 0;
+    text-align: center;
+  }
+
+  /* Poetry crosslink */
+  .poetry-crosslink {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius);
+    max-width: 600px;
+  }
+
+  .poetry-crosslink p {
+    max-width: none;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .inline-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(41, 121, 255, 0.4);
+  }
+
+  .inline-link:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  /* DIVIDER */
+  .container-divider {
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 0 1.5rem;
+  }
+
+  /* BOOKING */
+  .booking-section {
+    padding-bottom: 6rem;
+  }
+
+  .booking-section h2 {
+    margin-bottom: 2.5rem;
+  }
+
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .bio-text {
+    margin-bottom: 2rem;
+    max-width: none;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .topics-list h3 {
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .topics-list ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .topics-list ul li {
+    padding-left: 1.25rem;
+    position: relative;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  .topics-list ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .booking-form {
+    background: var(--surface);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius);
+    padding: 2rem;
+  }
+
+  .form button {
+    width: 100%;
+    justify-content: center;
+    padding: 0.75rem;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 1024px) {
+    .video-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
