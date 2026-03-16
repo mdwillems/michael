@@ -17,9 +17,7 @@ import Base from '../layouts/Base.astro';
 
         <!-- Photo -->
         <div class="about-photo animate-on-scroll">
-          <div class="photo-placeholder">
-            <span>Photo coming soon</span>
-          </div>
+          <img src="/images/profile.jpg" alt="Michael Willems" class="about-photo-img" />
         </div>
 
         <!-- Bio -->
@@ -73,18 +71,12 @@ import Base from '../layouts/Base.astro';
   }
 
   /* Photo */
-  .photo-placeholder {
+  .about-photo-img {
     width: 100%;
-    aspect-ratio: 3/4;
-    background: var(--surface);
-    border: 1px solid var(--border-card);
     border-radius: var(--radius);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    font-size: 0.875rem;
-    box-shadow: 0 0 40px rgba(41, 121, 255, 0.08);
+    box-shadow: 0 0 40px rgba(41, 121, 255, 0.12);
+    object-fit: cover;
+    aspect-ratio: 3/4;
   }
 
   /* Bio */
