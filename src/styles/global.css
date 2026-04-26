@@ -181,6 +181,17 @@ p {
   background: var(--glow);
 }
 
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-card);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
 /* =========================================
    BADGES
    ========================================= */

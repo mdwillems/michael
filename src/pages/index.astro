@@ -5,27 +5,14 @@ import StatsBar from '../components/StatsBar.astro';
 
 <Base title="Home">
   <!-- HERO -->
-  <section class="hero glow-bg">
+  <section class="hero">
     <div class="hero-inner container">
-      <div class="hero-text">
-        <h1 class="hero-name">Michael<br />Willems</h1>
-        <p class="hero-tagline">Building better classrooms, schools, and stories.</p>
-        <a
-          href="https://web.archive.org/web/20240422025609id_/https://ised-isde.canada.ca/site/pm-awards-teaching-excellence-stem/en/recipients/2021/michael-willems-well-being-and-engagement-distance-learning"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="pm-badge"
-        >
-          <span class="pm-badge-icon">&#127942;</span>
-          <span class="pm-badge-text">
-            <strong>2021 Prime Minister's Award</strong>
-            <span>Teaching Excellence in STEM</span>
-          </span>
-          <span class="pm-badge-arrow">&rarr;</span>
-        </a>
-      </div>
-      <div class="hero-photo-wrap">
-        <img src="/images/profile.jpg" alt="Michael Willems" class="hero-photo" />
+      <p class="hero-eyebrow">Alberta Educator · K–12</p>
+      <h1 class="hero-name">Building better<br />classrooms, schools,<br />and stories.</h1>
+      <p class="hero-tagline">Teacher. Principal. Spoken word poet.</p>
+      <div class="hero-ctas">
+        <a href="/teacher-resources" class="btn btn-primary">Browse resources &rarr;</a>
+        <a href="/about" class="btn btn-ghost">About</a>
       </div>
     </div>
   </section>
@@ -74,7 +61,6 @@ import StatsBar from '../components/StatsBar.astro';
 <style>
   /* HERO */
   .hero {
-    min-height: 100vh;
     display: flex;
     align-items: center;
     padding-top: 64px;
@@ -95,97 +81,43 @@ import StatsBar from '../components/StatsBar.astro';
   .hero-inner {
     position: relative;
     z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 3rem;
-    padding-top: 4rem;
-    padding-bottom: 4rem;
-  }
-
-  .hero-text {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.25rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin: 0;
   }
 
   .hero-name {
-    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
     font-weight: 800;
-    line-height: 1;
+    line-height: 1.05;
     letter-spacing: -0.03em;
     color: var(--text);
+    margin: 0;
   }
 
   .hero-tagline {
-    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-size: clamp(1rem, 2vw, 1.2rem);
     color: var(--text-muted);
     font-style: italic;
-    max-width: none;
+    margin: 0;
   }
 
-  /* PM Award badge */
-  .pm-badge {
-    display: inline-flex;
-    align-items: center;
+  .hero-ctas {
+    display: flex;
     gap: 0.75rem;
-    background: rgba(41, 121, 255, 0.1);
-    border: 1px solid var(--border-card);
-    border-radius: var(--radius);
-    padding: 0.75rem 1rem;
-    max-width: 420px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    text-decoration: none;
-  }
-
-  .pm-badge:hover {
-    border-color: var(--accent);
-    box-shadow: 0 0 20px var(--glow);
-  }
-
-  .pm-badge-icon {
-    font-size: 1.5rem;
-    flex-shrink: 0;
-  }
-
-  .pm-badge-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-  }
-
-  .pm-badge-text strong {
-    font-size: 0.875rem;
-    color: var(--text);
-    font-weight: 700;
-  }
-
-  .pm-badge-text span {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    max-width: none;
-  }
-
-  .pm-badge-arrow {
-    color: var(--accent);
-    margin-left: auto;
-    font-size: 1rem;
-  }
-
-  /* Hero photo */
-  .hero-photo-wrap {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .hero-photo {
-    width: 100%;
-    max-width: 420px;
-    border-radius: var(--radius);
-    box-shadow: 0 0 60px rgba(41, 121, 255, 0.15);
-    object-fit: cover;
-    aspect-ratio: 3/4;
+    flex-wrap: wrap;
+    margin-top: 0.25rem;
   }
 
   /* SECTION HEADING */
@@ -264,15 +196,6 @@ import StatsBar from '../components/StatsBar.astro';
 
   /* RESPONSIVE */
   @media (max-width: 1024px) {
-    .hero-inner {
-      grid-template-columns: 1fr;
-      text-align: left;
-    }
-
-    .hero-photo-wrap {
-      display: none;
-    }
-
     .preview-grid {
       grid-template-columns: 1fr;
     }
@@ -280,7 +203,7 @@ import StatsBar from '../components/StatsBar.astro';
 
   @media (max-width: 640px) {
     .hero-name {
-      font-size: clamp(2.5rem, 10vw, 3.5rem);
+      font-size: clamp(2rem, 10vw, 3rem);
     }
   }
 </style>
